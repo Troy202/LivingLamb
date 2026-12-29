@@ -76,7 +76,7 @@ const STORY=[['The promise','011','GEN',22,8,'“God Himself will provide the la
 // Translations on the shelf. dir: folder under data/. ai: may the text be read by live voices or shown to Berea?
 // Anything under copyright must be ai:false unless its license says otherwise.
 const VERSIONS={
- BSB:{n:'Berean Standard Bible',dir:'',ai:true,y:'2023',d:'Clear, modern English. The one Grace and Silas have recorded.',s:'“For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.”'},
+ BSB:{n:'Berean Standard Bible',dir:'',ai:true,y:'2023',d:'Clear, modern English. The one our narrators have recorded.',s:'“For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.”'},
  KJV:{n:'King James Version',dir:'kjv/',ai:true,y:'1611, in its 1769 spelling',d:'The stately classic. Slanted words were added by the translators.',s:'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.'},
  WEB:{n:'World English Bible',dir:'web/',ai:true,y:'2000, still revised',d:'Plain modern English that uses God’s name, Yahweh, in the Old Testament.',s:'For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.'},
  ASV:{n:'American Standard Version',dir:'asv/',ai:true,y:'1901',d:'Very literal, close to the King James, with the name Jehovah.',s:'For God so loved the world, that he gave his only begotten Son, that whosoever believeth on him should not perish, but have eternal life.'}};

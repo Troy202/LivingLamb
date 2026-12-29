@@ -2,7 +2,7 @@
 Plain HTML, CSS and JavaScript. No build step: serve this folder from any static host.
 - `index.html`, `site.css`, `app.js` (pages, reader, search, plans UI, verse of the day), `audio.js` (player), `plans.js` (questions, plan library, scheduler), `books.js` (book facts, engravings, home story)
 - `data/` the Bible text, one file per book: the Berean Standard Bible at the top, `kjv/`, `web/` and `asv/` in the same format. A chapter is a list of blocks: `[style, ...]` where a number is a verse number, a string is text, `["j", text]` is Jesus speaking, `["n", text]` is a footnote. `index.json` holds verse, word and red-word counts per chapter.
-- `audio/` recorded chapters and daily verses for Grace and Silas, with verse timings in `grace.json` and `silas.json`
+- `audio/` recorded chapters and daily verses for Grace and Silas (American) and Clare and Alban (British), with verse timings in `<name>.json`. All four are Kokoro voices (Apache 2.0): af_heart, am_michael, bf_emma, bm_george. `tools/gen_gb.py` and `tools/pack_gb.py` make the British ones
 - `tools/` the scripts that made data, art and audio
 
 ## Versions
