@@ -1,0 +1,15 @@
+// The pace dial: a bronze sundial you turn. Works by drag, tap, arrow keys and screen reader.
+const PMIN=.7,PMAX=1.3,ARC=135;
+const paceName=r=>r<.77?'Slowest':r<.87?'Slower':r<.98?'Natural':r<1.12?'Quicker':'Quickest';
+const paceDeg=r=>(r-PMIN)/(PMAX-PMIN)*2*ARC-ARC;
+function dialFace(){let t='';for(let i=0;i<=24;i++){const a=(-ARC+i*ARC/12)*Math.PI/180,big=i%6===0,r=big?70:76;t+=`<path d="M${100+84*Math.sin(a)} ${100-84*Math.cos(a)}L${100+r*Math.sin(a)} ${100-r*Math.cos(a)}" stroke-width="${big?4:2}"/>`}
+ return`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="dg" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#f7dda6"/><stop offset=".45" stop-color="#d09a4e"/><stop offset="1" stop-color="#6b3b26"/></radialGradient></defs><circle cx="100" cy="100" r="97" fill="url(#dg)"/><circle cx="100" cy="100" r="90" fill="#2b0a26"/><g stroke="#e0b56c" stroke-linecap="round">${t}</g><circle cx="100" cy="100" r="60" fill="url(#dg)"/><circle cx="100" cy="100" r="53" fill="#4d1741"/><g class="ndl"><path d="M100 16l9 34h-18z" fill="#bd1029" stroke="#ffd9d0" stroke-width="1.500"/></g><svg x="68" y="66" width="64" height="64" color="#e0b56c" style="--hole:#4d1741"><use href="#lamb"/></svg></svg>`}
+function makeDial(box){box.innerHTML=`<div class="dial" role="slider" tabindex="0" aria-label="Reading pace" aria-valuemin="70" aria-valuemax="130">${dialFace()}</div><div class="dlab"><span>Slow</span><b></b><span>Fast</span></div>`;const d=box.querySelector('.dial');
+ const set=r=>{r=Math.round(Math.min(PMAX,Math.max(PMIN,r))*100)/100;if(r!==S.rate)Player.rate(r);paintDials()};
+ const at=e=>{const b=d.getBoundingClientRect(),a=Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))*180/Math.PI;if(Math.abs(a)>ARC+20)return;set(PMIN+(Math.max(-ARC,Math.min(ARC,a))+ARC)/(2*ARC)*(PMAX-PMIN))};
+ d.onpointerdown=e=>{e.preventDefault();d.focus({preventScroll:true});d.setPointerCapture(e.pointerId);at(e)};d.onpointermove=e=>{if(d.hasPointerCapture(e.pointerId))at(e)};
+ d.onkeydown=e=>{const k={ArrowRight:.02,ArrowUp:.02,ArrowLeft:-.02,ArrowDown:-.02,PageUp:.1,PageDown:-.1}[e.key];if(k)set(S.rate+k);else if(e.key==='Home')set(PMIN);else if(e.key==='End')set(PMAX);else return;e.preventDefault()};paintDials()}
+function paintDials(){document.querySelectorAll('.ndl').forEach(n=>n.setAttribute('transform',`rotate(${paceDeg(S.rate)} 100 100)`));document.querySelectorAll('.dlab b').forEach(b=>b.textContent=paceName(S.rate));document.querySelectorAll('.dial').forEach(d=>{d.setAttribute('aria-valuenow',Math.round(S.rate*100));d.setAttribute('aria-valuetext',paceName(S.rate))});$('#pPace').setAttribute('aria-label','Reading pace: '+paceName(S.rate))}
+$('#pPace').innerHTML=dialFace();
+$('#pPace').onclick=()=>{const p=$('#pacePop');p.hidden=!p.hidden;$('#pPace').setAttribute('aria-expanded',!p.hidden);if(!p.hidden){makeDial($('#paceDial'));p.querySelector('.dial').focus({preventScroll:true})}};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#pacePop,#pPace')){$('#pacePop').hidden=true;$('#pPace').setAttribute('aria-expanded',false)}});
