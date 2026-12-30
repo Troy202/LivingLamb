@@ -1,12 +1,12 @@
 # Living Lamb
 Plain HTML, CSS and JavaScript. No build step: serve this folder from any static host.
 - `index.html`, `site.css`, `app.js` (pages, reader, search, plans UI, verse of the day), `audio.js` (player), `plans.js` (questions, plan library, scheduler), `books.js` (book facts, engravings, home story)
-- `data/` the Bible text, one file per book: the Berean Standard Bible at the top, `kjv/`, `web/` and `asv/` in the same format, and ten more in packs of seven books (`data/<folder>/0.json` to `9.json`, each `{BOOK: chapters}`). A chapter is a list of blocks: `[style, ...]` where a number is a verse number, a string is text, `["j", text]` is Jesus speaking, `["n", text]` is a footnote. `index.json` holds verse, word and red-word counts per chapter.
+- `data/` the Bible text, the Berean Standard Bible at the top, one file per book. Every other version has a folder with packs of seven books (`0.json` to `9.json`, each `{BOOK: chapters}`). A chapter is a list of blocks: `[style, ...]` where a number is a verse number, a string is text, `["j", text]` is Jesus speaking, `["n", text]` is a footnote. `index.json` holds verse, word and red-word counts per chapter.
 - `audio/` recorded chapters and daily verses for Grace and Silas (American) and Clare and Alban (British), with verse timings in `<name>.json`. All four are Kokoro voices (Apache 2.0): af_heart, am_michael, bf_emma, bm_george. `tools/gen_gb.py` and `tools/pack_gb.py` make the British ones
 - `tools/` the scripts that made data, art and audio
 
 ## Versions
-`VERSIONS` in `books.js` lists what a reader can choose. To add one, put its files in `data/<folder>/` and add a line, with `packs:true` if it is packed. `g` is its shelf in the picker. `ai:false` keeps a version's text away from Berea and the live voices. Recorded narration is Berean only.
+`VERSIONS` in `books.js` lists what a reader can choose. To add one, put its files in `data/<folder>/` and add a line. `g` is its shelf in the picker. `ai:false` keeps a version's text away from Berea and the live voices. Recorded narration is Berean only.
 - KJV: github.com/nolanbaxter/kjv-bible (CC0, Pure Cambridge text). `[ ]` marks words the translators added.
 - WEB: github.com/seven1m/open-bibles, `eng-web.usfx.xml` (public domain, from eBible.org).
 - ASV: github.com/scrollmapper/bible_databases (public domain). Its red letters were carried over from the KJV by `tools/versions.py`.

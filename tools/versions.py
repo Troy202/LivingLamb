@@ -8,8 +8,8 @@ def sm(n):
     return {(ids[i],c['chapter'],v['verse']):re.sub(r'\s+',' ',v['text']).strip() for i,b in enumerate(rd(f'{V}/sm/{n}.json')['books']) for c in b['chapters'] for v in c['verses']}
 def out(name,B):
     os.makedirs(f'{S}/data/{name}',exist_ok=True)
-    for b in ids:
-        with open(f'{S}/data/{name}/{b}.json','w') as f: json.dump(B[b],f,ensure_ascii=False,separators=(',',':'))
+    for i in range(0,66,7):
+        with open(f'{S}/data/{name}/{i//7}.json','w') as f: json.dump({b:B[b] for b in ids[i:i+7]},f,ensure_ascii=False,separators=(',',':'))
 key=lambda s:re.sub(r'[^a-z]','',s.lower())
 def split_title(full,body):
     # full = title + verse, body = verse without the title (another edition): cut where the verse begins

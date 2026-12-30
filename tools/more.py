@@ -3,7 +3,7 @@ import json,re,os,glob,difflib,sys,collections,unicodedata
 import xml.etree.ElementTree as E
 V,S=sys.argv[1],sys.argv[2];rd=lambda f:json.load(open(f,encoding='utf8'))
 idx=rd(S+'/data/index.json');ids=[x[0] for x in idx];name={x[0]:x[1] for x in idx};by={x[1]:x[0] for x in idx};by|={'Psalm':'PSA','Psalms':'PSA','Song of Solomon':'SNG','Song of Songs':'SNG','Revelation of John':'REV','Acts of the Apostles':'ACT'}
-load=lambda d:{b:rd(f'{S}/data/{d}{b}.json') for b in ids}
+load=lambda d:{b:rd(f'{S}/data/{b}.json') for b in ids} if not d else {k:v for i in range(10) for k,v in rd(f'{S}/data/{d}{i}.json').items()}
 BSB,KJV,WEB,ASV=load(''),load('kjv/'),load('web/'),load('asv/')
 HEAD={'s1','s2','ms','qa','b','qr'}
 ws=lambda t:re.sub(r'\s+',' ',t).strip()

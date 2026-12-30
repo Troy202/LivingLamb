@@ -16,7 +16,7 @@ const TEXT={get id(){return VERSIONS[S.ver]?S.ver:'BSB'},get ai(){return VERSION
 const mark=(k,v)=>typeof v==='string'?v.replace(/\[/g,'\ue000').replace(/\]/g,'\ue001'):v;
 // Reads a JSON file once and keeps it.
 const getJSON=(u,rev)=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>JSON.parse(t,rev)).catch(e=>{delete cache[u];throw e});
-const book=(id,b)=>{const v=VERSIONS[id];return v.packs?getJSON(`data/${v.dir}${Math.floor(ORDER.indexOf(b)/7)}.json`).then(p=>p[b]):getJSON('data/'+v.dir+b+'.json',id==='KJV'?mark:undefined)};
+const book=(id,b)=>{const d=VERSIONS[id].dir;return d?getJSON(`data/${d}${Math.floor(ORDER.indexOf(b)/7)}.json`,id==='KJV'?mark:undefined).then(p=>p[b]):getJSON('data/'+b+'.json')};
 const bare=t=>t.replace(/[\ue000\ue001]/g,''),slant=h=>h.replace(/\ue000/g,'<i>').replace(/\ue001/g,'</i>');
 const bsb=b=>book('BSB',b),loadBook=b=>book(TEXT.id,b),bsbCh=async(b,c)=>(await bsb(b))[c-1];
 const loadCh=async(b,c)=>(await loadBook(b))[c-1];
