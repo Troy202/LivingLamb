@@ -14,7 +14,9 @@ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on')
 const TEXT={get id(){return VERSIONS[S.ver]?S.ver:'BSB'},get ai(){return VERSIONS[this.id].ai},get n(){return VERSIONS[this.id].n}};
 // Words the translators added are in [brackets] in the KJV files. They become two marker characters: slanted on the page, dropped everywhere else.
 const mark=(k,v)=>typeof v==='string'?v.replace(/\[/g,'\ue000').replace(/\]/g,'\ue001'):v;
-const book=(id,b)=>cache[id+b]??=fetch('data/'+VERSIONS[id].dir+b+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>JSON.parse(t,id==='KJV'?mark:undefined)).catch(e=>{delete cache[id+b];throw e});
+// Reads a JSON file once and keeps it.
+const getJSON=(u,rev)=>cache[u]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>JSON.parse(t,rev)).catch(e=>{delete cache[u];throw e});
+const book=(id,b)=>{const v=VERSIONS[id];return v.packs?getJSON(`data/${v.dir}${Math.floor(ORDER.indexOf(b)/7)}.json`).then(p=>p[b]):getJSON('data/'+v.dir+b+'.json',id==='KJV'?mark:undefined)};
 const bare=t=>t.replace(/[\ue000\ue001]/g,''),slant=h=>h.replace(/\ue000/g,'<i>').replace(/\ue001/g,'</i>');
 const bsb=b=>book('BSB',b),loadBook=b=>book(TEXT.id,b),bsbCh=async(b,c)=>(await bsb(b))[c-1];
 const loadCh=async(b,c)=>(await loadBook(b))[c-1];
@@ -141,7 +143,8 @@ function finish(k,on){if(on)S.read[k]=today();else delete S.read[k];
  save();document.querySelectorAll('.ch').forEach(doneBar)}
 // Choosing a version. The reader keeps its place.
 function versions(){const[b,c]=S.last||['JHN',3],q=encodeURIComponent(chName(b,c));
- dialog(`<h2>Choose a version</h2><p>Here is John 3:16 in each, so you can hear the difference.</p><div class="vers">${Object.entries(VERSIONS).map(([k,v])=>`<button data-ver="${k}" aria-pressed="${k===TEXT.id}"><b>${k}</b><span><strong>${v.n}</strong><small>${v.y}</small></span><em class="j">${v.s}</em><span class="vd">${v.d}</span></button>`).join('')}</div><h3>Not on the shelf yet</h3>${WANTED.map(([k,n,w])=>`<p class="want"><b>${n} (${k})</b><br>${w} <a href="https://www.biblegateway.com/passage/?search=${q}&version=${k}" target="_blank" rel="noopener noreferrer">Read ${chName(b,c)} in the ${k} at Bible Gateway</a></p>`).join('')}`);
+ dialog(`<h2>Choose a version</h2><p>Here is John 3:16 in each, so you can hear the difference.</p><div class="vjump">${[...VGROUPS,'Not on the shelf yet'].map((g,i)=>`<button class="chip" data-jump="${i}">${g}</button>`).join('')}</div>${VGROUPS.map((g,i)=>`<h3 id="vg${i}" tabindex="-1">${g}</h3><div class="vers">${Object.entries(VERSIONS).filter(([,v])=>v.g===i).map(([k,v])=>`<button data-ver="${k}" aria-pressed="${k===TEXT.id}"><b>${k}</b><span><strong>${v.n}</strong><small>${v.y}</small></span><em class="j">${v.s}</em><span class="vd">${v.d}</span></button>`).join('')}</div>`).join('')}<h3 id="vg${VGROUPS.length}" tabindex="-1">Not on the shelf yet</h3>${WANTED.map(([k,n,w])=>`<p class="want"><b>${n} (${k})</b><br>${w} <a href="https://www.biblegateway.com/passage/?search=${q}&version=${k}" target="_blank" rel="noopener noreferrer">Read ${chName(b,c)} in the ${k} at Bible Gateway</a></p>`).join('')}`);
+ $('#dlg').querySelectorAll('[data-jump]').forEach(x=>x.onclick=()=>{const h=$('#vg'+x.dataset.jump);h.scrollIntoView({behavior:calm?'auto':'smooth'});h.focus({preventScroll:true})});
  $('#dlg').querySelectorAll('[data-ver]').forEach(x=>x.onclick=()=>{$('#dlg').close();if(x.dataset.ver!==TEXT.id){S.ver=x.dataset.ver;save();showVer();toast(TEXT.n)}})}
 function showVer(){if(Player.on||Player.mode)Player.stop();applyOpts();if(route.now==='today')votd(vd||today());if(route.now!=='read'||!S.last)return;
  const at=[...document.querySelectorAll('.vs')].find(e=>e.getBoundingClientRect().bottom>180),top=at&&scrollY>260,a=at?.closest('.ch');
